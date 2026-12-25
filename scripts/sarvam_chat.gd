@@ -22,7 +22,7 @@ func ask(api: SarvamApi, question: String) -> SarvamApi.Reply:
 	messages.append({"role": "user", "content": question})
 	var reply: SarvamApi.Reply = await api.post_json(
 		"/v2/chat/completions",
-		{"model": MODEL, "messages": messages, "max_tokens": 160},
+		{"model": MODEL, "messages": messages, "max_tokens": 120},
 		TIMEOUT_SEC
 	)
 	if not reply.error.is_empty():
