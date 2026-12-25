@@ -1,0 +1,32 @@
+[
+	{
+		"id": "village-welcome",
+		"title": "Arriving in Nirmalpur",
+		"text": "Nirmalpur is a quiet riverside village beside the Neel River. New visitors begin at the central banyan square, where the lantern keeper greets travellers and hands out a painted clay map.",
+		"keywords": ["start", "arrive", "welcome", "nirmalpur", "village", "banyan", "square", "map"]
+	},
+	{
+		"id": "ferry-crossing",
+		"title": "Crossing the Neel River by ferry",
+		"text": "A wooden rope ferry crosses the Neel River from the western pier every half hour from dawn until dusk. Ask the ferryman at the pier to ride to the cedar hills on the far bank; the crossing is free for villagers and travellers.",
+		"keywords": ["ferry", "river", "boat", "cross", "pier", "travel", "neel", "hills", "ferryman"]
+	},
+	{
+		"id": "tea-house",
+		"title": "The Riverside Tea House",
+		"text": "Mira runs the Riverside Tea House just south of the stone bridge. She serves spiced ginger tea, jaggery biscuits and roasted peanuts, and posts local notices on a wooden board beside the doorway.",
+		"keywords": ["tea", "food", "eat", "drink", "mira", "bridge", "biscuits", "peanuts", "notices"]
+	},
+	{
+		"id": "pottery-kiln",
+		"title": "The Pottery Kiln and Clay Bank",
+		"text": "Fine red clay is gathered along the southern bend of the river below the willow grove. The village potter fires lamps, water jars and bowls in the courtyard kiln each afternoon and lends spare shaping wheels to learners.",
+		"keywords": ["pottery", "clay", "kiln", "potter", "lamps", "jars", "craft", "willow", "wheel"]
+	},
+	{
+		"id": "lantern-festival",
+		"title": "The Evening Lantern Festival",
+		"text": "On the last evening of every month, Nirmalpur lights paper lanterns along the stone bridge and floats small clay lamps down the Neel River. Musicians gather under the banyan tree after sunset until the bell tolls nine.",
+		"keywords": ["festival", "lantern", "lanterns", "music", "evening", "celebration", "bell", "sunset"]
+	}
+]
