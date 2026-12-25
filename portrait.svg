@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><clipPath id="c"><circle cx="256" cy="256" r="246"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="#18224a"/>
+<circle cx="256" cy="205" r="150" fill="#24336b"/>
+<path d="M160 215C150 90 362 90 352 215C356 300 372 350 384 420H128C140 350 156 300 160 215Z" fill="#15131f"/>
+<circle cx="256" cy="86" r="38" fill="#15131f"/>
+<path d="M226 112Q256 126 286 112" fill="none" stroke="#e3b85c" stroke-width="9" stroke-linecap="round"/>
+<path d="M228 290H284V350C330 368 392 380 420 440L440 512H72L92 440C120 380 182 368 228 350Z" fill="#c98d62"/>
+<path d="M228 320Q256 346 284 320V304H228Z" fill="#aa7049"/>
+<path d="M192 205C192 135 320 135 320 205C320 268 288 314 256 314C224 314 192 268 192 205Z" fill="#dba276"/>
+<path d="M190 214C190 160 226 150 256 138C286 150 322 160 322 214C334 130 290 116 256 116C222 116 178 130 190 214Z" fill="#15131f"/>
+<path d="M256 118V160" stroke="#e3b85c" stroke-width="5"/><circle cx="256" cy="168" r="8" fill="#e3b85c"/>
+<circle cx="256" cy="194" r="5" fill="#a5283c"/>
+<g fill="none" stroke="#2a1a1c" stroke-width="5" stroke-linecap="round"><path d="M210 197Q224 187 240 195M272 195Q288 187 302 197"/><path d="M211 219Q226 229 241 219M271 219Q286 229 301 219"/></g>
+<path d="M256 224Q264 246 250 249" fill="none" stroke="#aa7049" stroke-width="4" stroke-linecap="round"/>
+<path d="M234 272Q256 262 278 272Q256 292 234 272Z" fill="#a5283c"/>
+<g fill="#e3b85c"><circle cx="189" cy="250" r="8"/><circle cx="323" cy="250" r="8"/><path d="M182 262h14l-7 24zM316 262h14l-7 24z"/></g>
+<path d="M200 366Q256 430 312 366M180 374Q256 466 332 374" fill="none" stroke="#e3b85c" stroke-width="8" stroke-linecap="round"/><circle cx="256" cy="424" r="12" fill="#e3b85c"/>
+<path d="M72 512L92 446C160 470 250 480 300 512Z" fill="#8c2744"/><path d="M92 446C160 470 250 480 300 512" fill="none" stroke="#e3b85c" stroke-width="7"/>
+<path d="M440 512L420 446C390 462 350 488 330 512Z" fill="#8c2744"/>
+</g></svg>

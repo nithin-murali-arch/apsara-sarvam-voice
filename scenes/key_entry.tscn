@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/key_entry.gd" id="1"]
+
+[node name="KeyEntry" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.043, 0.063, 0.125, 1)
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.72, 0.36, 1)
+theme_override_font_sizes/font_size = 34
+text = "Talk with Apsara"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Paste your Sarvam API key to begin. It is saved on this computer and sent only to Sarvam, along with what you say."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Key" type="LineEdit" parent="Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Sarvam API key"
+context_menu_enabled = true
+secret = true
+
+[node name="Continue" type="Button" parent="Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Continue"
+
+[node name="GetKey" type="Button" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Get a key from Sarvam"
+flat = true
+
+[node name="Message" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
