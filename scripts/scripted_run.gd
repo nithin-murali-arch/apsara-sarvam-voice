@@ -4,7 +4,8 @@
 class_name ScriptedRun
 extends Node
 
-const PAUSE_SEC: float = 1.0
+const PAUSE_SEC: float = 1.2
+const AFTER_QUESTION_SEC: float = 0.3
 
 var demo: Demo
 
@@ -41,22 +42,35 @@ func _ready() -> void:
 		return
 	if not _tts_model.is_empty():
 		demo.tts.model = _tts_model
+	var question_player := AudioStreamPlayer.new()
+	add_child(question_player)
 	for path: String in _files:
 		await get_tree().create_timer(PAUSE_SEC).timeout
-		var clip: PackedFloat32Array = _read(path)
+		var clip: PackedFloat32Array = read_wav(path)
 		if clip.is_empty():
 			push_error("Not a 16-bit WAV with sound in it: " + path)
 			failed = true
 			continue
+		demo.clear_history()
+		var wav: AudioStreamWAV = AudioStreamWAV.load_from_file(path)
+		if wav != null:
+			demo.set_scripted_listening(true)
+			question_player.stream = wav
+			question_player.play()
+			while question_player.playing:
+				await get_tree().process_frame
+			demo.set_scripted_listening(false)
+			await get_tree().create_timer(AFTER_QUESTION_SEC).timeout
 		demo.ask.call_deferred(clip)
 		var result: Dictionary = await demo.turn_finished
 		failed = failed or result.has("error")
 		if result.has("wav") and not _save_to.is_empty():
-			var name: String = "%s-%s.wav" % [path.get_file().get_basename(), result["voice"]]
-			var out := FileAccess.open(_save_to.path_join(name), FileAccess.WRITE)
+			DirAccess.make_dir_recursive_absolute(_save_to)
+			var out_name: String = "%s-%s.wav" % [path.get_file().get_basename(), result["voice"]]
+			var out := FileAccess.open(_save_to.path_join(out_name), FileAccess.WRITE)
 			out.store_buffer(result["wav"])
 			out.close()
-			result["saved"] = name
+			result["saved"] = out_name
 		result.erase("wav")
 		print("turn ", JSON.stringify(result))
 		while demo.is_speaking():
@@ -71,7 +85,7 @@ func _process(delta: float) -> void:
 		OS.delay_msec(int(delta * 1000.0))
 
 
-func _read(path: String) -> PackedFloat32Array:
+static func read_wav(path: String) -> PackedFloat32Array:
 	var wav: AudioStreamWAV = AudioStreamWAV.load_from_file(path)
 	if wav == null or wav.format != AudioStreamWAV.FORMAT_16_BITS:
 		return PackedFloat32Array()

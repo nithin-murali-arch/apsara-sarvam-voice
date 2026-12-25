@@ -1,4 +1,4 @@
-## Saaras speech to text. Hears English, Hindi or Tamil and returns the words in English.
+## Saaras speech to text. Transcribes spoken audio and detects its language.
 class_name SarvamStt
 extends RefCounted
 
@@ -6,11 +6,13 @@ const MODEL: String = "saaras:v4"
 const TIMEOUT_SEC: float = 30.0
 
 
-## On success `json` holds `transcript` (English) and `language_code` (what was spoken).
-static func translate(api: SarvamApi, pcm_16khz_mono: PackedFloat32Array) -> SarvamApi.Reply:
+## On success `json` holds `transcript` (spoken script) and `language_code` (detected BCP-47 code).
+static func transcribe(api: SarvamApi, pcm_16khz_mono: PackedFloat32Array) -> SarvamApi.Reply:
 	var boundary: String = "apsara-" + Crypto.new().generate_random_bytes(12).hex_encode()
 	var body := PackedByteArray()
-	for field: Array in [["model", MODEL], ["mode", "translate"]]:
+	for field: Array in [
+		["model", MODEL], ["mode", "transcribe"], ["language_code", "unknown"]
+	]:
 		body.append_array(
 			(
 				(

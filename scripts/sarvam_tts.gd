@@ -19,23 +19,34 @@ var model: String = PRO
 
 
 ## On success `json` holds `wav`, the bytes of a WAV file.
-func speak(api: SarvamApi, text: String, voice: String) -> SarvamApi.Reply:
-	var reply: SarvamApi.Reply = await _request(api, text, voice, model)
+func speak(
+	api: SarvamApi,
+	text: String,
+	voice: String,
+	language_code: String = Languages.ENGLISH
+) -> SarvamApi.Reply:
+	var reply: SarvamApi.Reply = await _request(api, text, voice, language_code, model)
 	if model != FLASH and REFUSED.has(reply.status):
-		reply = await _request(api, text, voice, FLASH)
+		reply = await _request(api, text, voice, language_code, FLASH)
 		if reply.error.is_empty():
 			model = FLASH
 	return reply
 
 
-func _request(api: SarvamApi, text: String, voice: String, with_model: String) -> SarvamApi.Reply:
+func _request(
+	api: SarvamApi,
+	text: String,
+	voice: String,
+	language_code: String,
+	with_model: String
+) -> SarvamApi.Reply:
 	var reply: SarvamApi.Reply = await (
 		api
 		. post_json(
 			"/text-to-speech",
 			{
 				"text": clip(text),
-				"language_code": "en-IN",
+				"language_code": language_code,
 				"model": with_model,
 				"speaker": voice,
 			},
@@ -57,5 +68,7 @@ static func clip(text: String) -> String:
 	if text.length() <= MAX_CHARS:
 		return text
 	var head: String = text.left(MAX_CHARS)
-	var end: int = maxi(head.rfind("."), maxi(head.rfind("!"), head.rfind("?")))
+	var end: int = maxi(
+		maxi(head.rfind("."), head.rfind("।")), maxi(head.rfind("!"), head.rfind("?"))
+	)
 	return head.left(end + 1) if end > 0 else head

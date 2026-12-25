@@ -2,4 +2,5 @@
 *.import
 *.uid
 build/
+evidence/
 .DS_Store

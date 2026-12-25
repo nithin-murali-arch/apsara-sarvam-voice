@@ -1,22 +1,27 @@
-## Hold to talk: microphone, Saaras, Sarvam's chat model, then Bulbul.
+## Hold to talk: microphone, Saaras, Language ID, Mayura, EmbeddingGemma, Sarvam chat, then Bulbul.
 class_name Demo
 extends Control
 
 signal turn_finished(result: Dictionary)
 
 const TALK_KEY: Key = KEY_SPACE
-const READY_TEXT: String = "Hold Space or the button, and ask in English, हिन्दी or தமிழ்"
+const READY_TEXT: String = (
+	"Hold Space or the button, and ask Apsara a question in English or 10 Indian languages"
+)
 const FLASH_NOTICE: String = "Bulbul v4 Pro isn't enabled for this key, so Apsara is using v4 Flash."
 
 const TAG_LIT := Color(0.89, 0.72, 0.36)
 const TAG_DIM := Color(0.36, 0.41, 0.54)
 
 var tts := SarvamTts.new()
+var knowledge := KnowledgeBase.new()
 
 var _chat := SarvamChat.new()
 ## Goes up with every question, so an answer to an older one is dropped.
 var _turn: int = 0
 var _thinking: bool = false
+var _scripted_listening: bool = false
+var _tags: Dictionary[String, Label] = {}
 
 @onready var api: SarvamApi = %Api
 @onready var key_entry: KeyEntry = %KeyEntry
@@ -24,15 +29,18 @@ var _thinking: bool = false
 @onready var _speaker: AudioStreamPlayer = %Speaker
 @onready var _orb: Orb = %Orb
 @onready var _status: Label = %Status
-@onready var _tags: Dictionary[String, Label] = {"en-IN": %En, "hi-IN": %Hi, "ta-IN": %Ta}
+@onready var _tags_box: HBoxContainer = %Tags
 @onready var _question: Label = %Question
+@onready var _question_english: Label = %QuestionEnglish
 @onready var _answer: Label = %Answer
+@onready var _answer_sub: Label = %AnswerSub
 @onready var _notice: Label = %Notice
 @onready var _talk: Button = %Talk
 @onready var _voice: OptionButton = %Voice
 
 
 func _ready() -> void:
+	_build_tags()
 	for voice: Dictionary in SarvamTts.VOICES:
 		_voice.add_item(str(voice["label"]))
 	_talk.button_down.connect(start_listening)
@@ -57,6 +65,8 @@ func _process(_delta: float) -> void:
 		_orb.energy = _mic.level * 4.0
 		if _mic.is_full():
 			stop_listening()
+	elif _scripted_listening:
+		_orb.energy = 0.65
 	elif _speaker.playing:
 		_orb.energy = 0.75
 	else:
@@ -85,6 +95,23 @@ func set_voice(id: String) -> bool:
 			_voice.select(i)
 			return true
 	return false
+
+
+func clear_history() -> void:
+	_chat = SarvamChat.new()
+
+
+func set_scripted_listening(active: bool) -> void:
+	_scripted_listening = active
+	if active:
+		_thinking = false
+		_speaker.stop()
+		_light_tag("")
+		_question.text = ""
+		_question_english.text = ""
+		_answer.text = ""
+		_answer_sub.text = ""
+		_status.text = "Listening..."
 
 
 func start_listening() -> void:
@@ -118,9 +145,11 @@ func ask(clip: PackedFloat32Array) -> void:
 	_thinking = true
 	_light_tag("")
 	_question.text = ""
+	_question_english.text = ""
 	_answer.text = ""
+	_answer_sub.text = ""
 	_status.text = "Understanding you..."
-	var heard: SarvamApi.Reply = await SarvamStt.translate(api, clip)
+	var heard: SarvamApi.Reply = await SarvamStt.transcribe(api, clip)
 	if turn != _turn:
 		return
 	var words: String = str(heard.json.get("transcript", "")).strip_edges()
@@ -129,22 +158,87 @@ func ask(clip: PackedFloat32Array) -> void:
 	if not heard.error.is_empty():
 		_fail(heard.error, result)
 		return
-	result["language"] = str(heard.json.get("language_code", ""))
-	result["question"] = words
+	var stt_lang: String = Languages.normalize(heard.json.get("language_code"))
+	var lid: SarvamApi.Reply = await SarvamLid.identify(api, words)
+	if turn != _turn:
+		return
+	var lid_lang: String = str(lid.json.get("language_code", "")) if lid.error.is_empty() else ""
+	var script_code: String = str(lid.json.get("script_code", "")) if lid.error.is_empty() else ""
+	var lang: String = stt_lang if not stt_lang.is_empty() else lid_lang
+	if lang.is_empty():
+		lang = Languages.ENGLISH
+	result["language"] = lang
+	result["language_name"] = Languages.name_of(lang)
+	result["lid_language"] = lid_lang
+	result["script"] = script_code
+	result["heard"] = words
 	_question.text = words
-	_light_tag(result["language"])
+	_light_tag(lang)
+
+	var question_english: String = words
+	if lang != Languages.ENGLISH:
+		_status.text = "Translating..."
+		var translated_q: SarvamApi.Reply = await SarvamTranslate.translate(
+			api, words, lang, Languages.ENGLISH
+		)
+		if turn != _turn:
+			return
+		if not translated_q.error.is_empty():
+			_fail(translated_q.error, result)
+			return
+		question_english = str(translated_q.json["text"])
+		_question_english.text = question_english
+	result["question"] = question_english
+
 	_status.text = "Thinking..."
-	var answer: SarvamApi.Reply = await _chat.ask(api, words)
+	var lookup: Dictionary = await knowledge.search(api, question_english)
+	if turn != _turn:
+		return
+	var matched_cards: Array[Dictionary] = []
+	for c: Variant in lookup.get("cards", []):
+		if c is Dictionary:
+			matched_cards.append(c as Dictionary)
+	var card_ids := PackedStringArray()
+	for c: Dictionary in matched_cards:
+		card_ids.append(str(c.get("id", "")))
+	result["cards"] = Array(card_ids)
+	result["retrieval"] = str(lookup.get("method", ""))
+	result["retrieval_score"] = float(lookup.get("top_score", 0.0))
+
+	var answer: SarvamApi.Reply = await _chat.ask(api, question_english, matched_cards)
 	if turn != _turn:
 		return
 	if not answer.error.is_empty():
 		_fail(answer.error, result)
 		return
-	result["answer"] = str(answer.json["text"])
-	_answer.text = result["answer"]
+	var answer_english: String = str(answer.json["text"])
+	result["answer_english"] = answer_english
+
+	var spoken_answer: String = answer_english
+	var reply_lang: String = Languages.ENGLISH
+	if lang != Languages.ENGLISH and Languages.is_supported(lang):
+		_status.text = "Replying in %s..." % Languages.name_of(lang)
+		var translated_a: SarvamApi.Reply = await SarvamTranslate.translate(
+			api, answer_english, Languages.ENGLISH, lang, "Female"
+		)
+		if turn != _turn:
+			return
+		if not translated_a.error.is_empty():
+			_fail(translated_a.error, result)
+			return
+		spoken_answer = str(translated_a.json["text"])
+		reply_lang = lang
+		_answer.text = spoken_answer
+		_answer_sub.text = answer_english
+	else:
+		_answer.text = spoken_answer
+		_answer_sub.text = ""
+	result["answer"] = spoken_answer
+	result["reply_language"] = reply_lang
+
 	_status.text = "Finding my voice..."
 	var voice: String = str(SarvamTts.VOICES[_voice.selected]["id"])
-	var spoken: SarvamApi.Reply = await tts.speak(api, result["answer"], voice)
+	var spoken: SarvamApi.Reply = await tts.speak(api, spoken_answer, voice, reply_lang)
 	if turn != _turn:
 		return
 	if not spoken.error.is_empty():
@@ -153,11 +247,20 @@ func ask(clip: PackedFloat32Array) -> void:
 	result["voice"] = voice
 	result["model"] = tts.model
 	result["wav"] = spoken.json["wav"]
-	_notice.text = FLASH_NOTICE if tts.model == SarvamTts.FLASH else ""
+	var notices: PackedStringArray = []
+	if tts.model == SarvamTts.FLASH:
+		notices.append(FLASH_NOTICE)
+	if lang != reply_lang:
+		notices.append("Apsara heard %s and answered in English." % Languages.name_of(lang))
+	_notice.text = " ".join(notices)
 	_thinking = false
 	_speaker.stream = AudioStreamWAV.load_from_buffer(result["wav"])
 	_speaker.play()
-	_status.text = "Speaking..."
+	_status.text = (
+		"Speaking %s (%s)..." % [Languages.name_of(reply_lang), script_code]
+		if not script_code.is_empty() and reply_lang == lang
+		else "Speaking %s..." % Languages.name_of(reply_lang)
+	)
 	turn_finished.emit(result)
 
 
@@ -170,6 +273,17 @@ func _fail(message: String, result: Dictionary) -> void:
 	_status.text = message
 	result["error"] = message
 	turn_finished.emit(result)
+
+
+func _build_tags() -> void:
+	for entry: Dictionary in Languages.ALL:
+		var code: String = str(entry["code"])
+		var label := Label.new()
+		label.text = str(entry["tag"])
+		label.tooltip_text = str(entry["name"])
+		label.add_theme_font_size_override("font_size", 15)
+		_tags_box.add_child(label)
+		_tags[code] = label
 
 
 ## Lights the language she heard. Another language lights none, though its words still show.
@@ -190,7 +304,9 @@ func _forget_key() -> void:
 	api.key = ""
 	_light_tag("")
 	_question.text = ""
+	_question_english.text = ""
 	_answer.text = ""
+	_answer_sub.text = ""
 	_chat = SarvamChat.new()
 	tts = SarvamTts.new()
 	_notice.text = ""
