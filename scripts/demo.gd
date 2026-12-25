@@ -256,11 +256,7 @@ func ask(clip: PackedFloat32Array) -> void:
 	_thinking = false
 	_speaker.stream = AudioStreamWAV.load_from_buffer(result["wav"])
 	_speaker.play()
-	_status.text = (
-		"Speaking %s (%s)..." % [Languages.name_of(reply_lang), script_code]
-		if not script_code.is_empty() and reply_lang == lang
-		else "Speaking %s..." % Languages.name_of(reply_lang)
-	)
+	_status.text = "Speaking %s..." % Languages.name_of(reply_lang)
 	turn_finished.emit(result)
 
 
