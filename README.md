@@ -7,6 +7,15 @@ and replies aloud in the language you spoke.
 Built with [Sarvam AI](https://www.sarvam.ai) and [Godot](https://godotengine.org) for the Sarvam
 Year-End Hackathon.
 
+## Progress
+
+- **25 Dec (v0.2.0):** Expanded from 3 languages with English replies in v0.1.0 to 11 languages
+  where Apsara replies aloud in the speaker's own language (English, Hindi, Bengali, Tamil, Telugu,
+  Kannada, Malayalam, Marathi, Gujarati, Punjabi, and Odia). Wired up the full Sarvam pipeline —
+  `saaras:v4`, Language Identification (`/text-lid`), `mayura:v1`, `embeddinggemma-2`,
+  `sarvam-105b-conversations`, and `bulbul:v4-pro` (with automatic `bulbul:v4-flash` fallback) —
+  with language tags, dual-script display, and end-to-end round-trip checks across all 11
+  languages.
 
 ## Download
 
@@ -93,6 +102,9 @@ Combined summary: [tests/round_trip/summary.json](tests/round_trip/summary.json)
 
 Open the folder in Godot 4.7 and press Play. You can set `SARVAM_API_KEY` to skip the key screen.
 
+To use your own local reference notes instead of the bundled sample set (`data/cards/sample.json`),
+place a JSON file at `data/cards/local.json` (gitignored), `user://cards.json`, `cards.json` next
+to the app executable, or pass its path via `APSARA_CARDS_PATH`.
 
 To run the service and grounding checks headlessly:
 

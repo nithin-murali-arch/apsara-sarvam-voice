@@ -3,4 +3,6 @@
 *.uid
 build/
 evidence/
+data/cards/local.json
+data/cards/*.local.json
 .DS_Store
