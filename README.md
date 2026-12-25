@@ -9,7 +9,7 @@ Year-End Hackathon.
 
 ## Progress
 
-- **25 Dec (v0.2.0):** Expanded from 3 languages with English replies in v0.1.0 to 11 languages
+- **25 Dec (v0.2.1):** Expanded from 3 languages with English replies in v0.1.0 to 11 languages
   where Apsara replies aloud in the speaker's own language (English, Hindi, Bengali, Tamil, Telugu,
   Kannada, Malayalam, Marathi, Gujarati, Punjabi, and Odia). Wired up the full Sarvam pipeline —
   `saaras:v4`, Language Identification (`/text-lid`), `mayura:v1`, `embeddinggemma-2`,

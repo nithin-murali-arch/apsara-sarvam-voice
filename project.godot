@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Apsara Voice"
-config/version="0.2.0"
+config/version="0.2.1"
 config/description="Ask Apsara a question in English or 10 Indian languages and hear her answer in the same language."
 run/main_scene="res://scenes/demo.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
