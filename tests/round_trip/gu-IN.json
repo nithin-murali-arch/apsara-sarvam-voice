@@ -1,0 +1,26 @@
+{
+	"answer": "મને ખબર નથી, કારણ કે નોટ્સમાં ફક્ત ગામડાના કુટુંબના દીવા, પાણીના જાર અને બાઉલનો ઉલ્લેખ છે.",
+	"answer_english": "I do not know, as the Notes only mention the village potter firing lamps, water jars, and bowls.",
+	"cards": [
+		"pottery-kiln"
+	],
+	"detected_language": "gu-IN",
+	"errors": [],
+	"heard": "ગામડાનો ઘૂઘરા બનાવનાર લાલ માટીથી શું બનાવે છે?",
+	"language": "gu-IN",
+	"language_name": "Gujarati",
+	"lid_language": "gu-IN",
+	"passed": true,
+	"question_english": "What does the person who makes the ghugra of the village make from red soil?",
+	"question_wav": "tests/round_trip/gu-IN-question.wav",
+	"reply_language": "gu-IN",
+	"reply_wav": "tests/round_trip/gu-IN-reply.wav",
+	"reply_wav_bytes": 465740,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.70844963302852,
+	"script": "Gujr",
+	"seed_question_en": "What does the village potter make with red clay?",
+	"seed_question_spoken": "ગામડાનો ઘૂઘરા બનાવનાર લાલ માટીથી શું બનાવે છે?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

@@ -1,0 +1,27 @@
+{
+	"answer": "வில்லோ தோப்பின் கீழே ஆற்றின் தெற்கு வளைவில் நுண் சிவப்பு நிற களிமண் சேகரிக்கப்படுகிறது.",
+	"answer_english": "Fine red clay is gathered along the southern bend of the river below the willow grove.",
+	"cards": [
+		"pottery-kiln",
+		"village-welcome"
+	],
+	"detected_language": "ta-IN",
+	"errors": [],
+	"heard": "நிர்மல் பூரில் மட்பாண்டம் செய்வதற்கு பயன்படுத்தும் சிவப்பு நிற களிமண் எங்கே கிடைக்கும்?",
+	"language": "ta-IN",
+	"language_name": "Tamil",
+	"lid_language": "ta-IN",
+	"passed": true,
+	"question_english": "Where can I find the red clay used for making pottery in Nirmal?",
+	"question_wav": "tests/round_trip/ta-IN-question.wav",
+	"reply_language": "ta-IN",
+	"reply_wav": "tests/round_trip/ta-IN-reply.wav",
+	"reply_wav_bytes": 342260,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.800969506201028,
+	"script": "Taml",
+	"seed_question_en": "Where can I find red clay for pottery in Nirmalpur?",
+	"seed_question_spoken": "நிர்மல்பூரில் மட்பாண்டம் செய்வதற்குப் பயன்படுத்தும் சிவப்பு நிறக் களிமண் எங்கே கிடைக்கும்?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

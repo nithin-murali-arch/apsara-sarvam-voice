@@ -1,0 +1,27 @@
+{
+	"answer": "New visitors begin at the central banyan square, where the lantern keeper greets travellers and hands out a painted clay map.",
+	"answer_english": "New visitors begin at the central banyan square, where the lantern keeper greets travellers and hands out a painted clay map.",
+	"cards": [
+		"village-welcome",
+		"lantern-festival"
+	],
+	"detected_language": "en-IN",
+	"errors": [],
+	"heard": "Where do new visitors start in Nirmalpur?",
+	"language": "en-IN",
+	"language_name": "English",
+	"lid_language": "en-IN",
+	"passed": true,
+	"question_english": "Where do new visitors start in Nirmalpur?",
+	"question_wav": "tests/round_trip/en-IN-question.wav",
+	"reply_language": "en-IN",
+	"reply_wav": "tests/round_trip/en-IN-reply.wav",
+	"reply_wav_bytes": 398708,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.931260705354993,
+	"script": "Latn",
+	"seed_question_en": "Where do new visitors start in Nirmalpur?",
+	"seed_question_spoken": "Where do new visitors start in Nirmalpur?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

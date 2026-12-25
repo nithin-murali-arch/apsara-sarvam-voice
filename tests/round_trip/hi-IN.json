@@ -1,0 +1,27 @@
+{
+	"answer": "पश्चिमी घाट पर नौका चालक से आपको दूर तट पर सीडर पहाड़ियों तक ले जाने के लिए कहें; लकड़ी की रस्सी वाली नौका सुबह से शाम तक हर आधे घंटे में पार करती है और पार करना ग्रामीणों और यात्रियों के लिए मुफ़्त है।",
+	"answer_english": "Ask the ferryman at the western pier to ride you to the cedar hills on the far bank; the wooden rope ferry crosses every half hour from dawn until dusk, and the crossing is free for villagers and travellers.",
+	"cards": [
+		"ferry-crossing",
+		"village-welcome"
+	],
+	"detected_language": "hi-IN",
+	"errors": [],
+	"heard": "मैं नौका द्वारा नदी पार कैसे कर सकती हूँ?",
+	"language": "hi-IN",
+	"language_name": "Hindi",
+	"lid_language": "hi-IN",
+	"passed": true,
+	"question_english": "How can I cross the river by boat?",
+	"question_wav": "tests/round_trip/hi-IN-question.wav",
+	"reply_language": "hi-IN",
+	"reply_wav": "tests/round_trip/hi-IN-reply.wav",
+	"reply_wav_bytes": 730340,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.850248029937958,
+	"script": "Deva",
+	"seed_question_en": "How do I cross the river by ferry?",
+	"seed_question_spoken": "मैं नौका द्वारा नदी पार कैसे कर सकती हूँ?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

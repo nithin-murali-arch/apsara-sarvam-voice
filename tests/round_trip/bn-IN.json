@@ -1,0 +1,26 @@
+{
+	"answer": "মীরা রিভারসাইড চা-ঘর থেকে মশলাযুক্ত আদা চা, গুড় বিস্কুট এবং ভাজা চিনাবাদাম পরিবেশন করেন।",
+	"answer_english": "Mira serves spiced ginger tea, jaggery biscuits, and roasted peanuts at the Riverside Tea House.",
+	"cards": [
+		"tea-house"
+	],
+	"detected_language": "bn-IN",
+	"errors": [],
+	"heard": "রিভারসাইড চা ঘর এ মীরা কি পরিবেশন করেন?",
+	"language": "bn-IN",
+	"language_name": "Bengali",
+	"lid_language": "bn-IN",
+	"passed": true,
+	"question_english": "What does Mira serve at Riverside Tea House?",
+	"question_wav": "tests/round_trip/bn-IN-question.wav",
+	"reply_language": "bn-IN",
+	"reply_wav": "tests/round_trip/bn-IN-reply.wav",
+	"reply_wav_bytes": 405764,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.92611340835688,
+	"script": "Beng",
+	"seed_question_en": "What does Mira serve at the Riverside Tea House?",
+	"seed_question_spoken": "রিভারসাইড চা-ঘর-এ মীরা কী পরিবেশন করেন?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

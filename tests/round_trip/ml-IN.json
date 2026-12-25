@@ -1,0 +1,26 @@
+{
+	"answer": "ഗ്രാമവാസികളും സഞ്ചാരികളും ആ മരപ്പാലത്തിലൂടെ നീൽ നദി കടക്കുന്നു. പടിഞ്ഞാറൻ പിയറിൽ ഉള്ള ഫെറിമാന്‍മാരോട് ദൂരെയുള്ള തീരത്തുള്ള ദേവദാരു കുന്നുകളിലേക്ക് പോകാന്‍ ആവശ്യപ്പെടുക.",
+	"answer_english": "Villagers and travellers cross the Neel River by that wooden rope ferry. Ask the ferryman at the western pier to ride to the cedar hills on the far bank.",
+	"cards": [
+		"ferry-crossing"
+	],
+	"detected_language": "ml-IN",
+	"errors": [],
+	"heard": "ആരാണ് ആ കയർ ബോട്ട് ഉപയോഗിച്ച് നദി കടക്കുന്നത്?",
+	"language": "ml-IN",
+	"language_name": "Malayalam",
+	"lid_language": "ml-IN",
+	"passed": true,
+	"question_english": "Who is crossing the river using that rope boat?",
+	"question_wav": "tests/round_trip/ml-IN-question.wav",
+	"reply_language": "ml-IN",
+	"reply_wav": "tests/round_trip/ml-IN-reply.wav",
+	"reply_wav_bytes": 613916,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.804290084691959,
+	"script": "Mlym",
+	"seed_question_en": "How often does the rope ferry cross the river?",
+	"seed_question_spoken": "ആരാണ് ആ കയർ ബോട്ട് ഉപയോഗിച്ച് നദി കടക്കുന്നത്?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

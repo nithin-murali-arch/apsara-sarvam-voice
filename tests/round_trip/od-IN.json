@@ -1,0 +1,26 @@
+{
+	"answer": "ନା, ଏହି କ୍ରସିଂ ଗ୍ରାମବାସୀ ଏବଂ ଯାତ୍ରୀମାନଙ୍କ ପାଇଁ ନିଃଶୁଳ୍କ। କେବଳ ଡକ୍‌ରେ ଥିବା ନାବିକଙ୍କୁ ପଚାରନ୍ତୁ ଯେ ସେ ଦୂର କୂଳର ଦେବଦାରୁ ପାହାଡ଼କୁ ଯିବା ପାଇଁ ଡଙ୍ଗା ଚଲାନ୍ତୁ।",
+	"answer_english": "No, the crossing is free for villagers and travellers. Just ask the ferryman at the pier to ride to the cedar hills on the far bank.",
+	"cards": [
+		"ferry-crossing"
+	],
+	"detected_language": "od-IN",
+	"errors": [],
+	"heard": "ନଦୀ ପାର ହେବା ପାଇଁ କୌଣସି ଅର୍ଥ ଦେବାକୁ ପଡ଼ିଥାଏ କି?",
+	"language": "od-IN",
+	"language_name": "Odia",
+	"lid_language": "od-IN",
+	"passed": true,
+	"question_english": "Do we have to pay anything to cross the river?",
+	"question_wav": "tests/round_trip/od-IN-question.wav",
+	"reply_language": "od-IN",
+	"reply_wav": "tests/round_trip/od-IN-reply.wav",
+	"reply_wav_bytes": 525716,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.813725785954734,
+	"script": "Orya",
+	"seed_question_en": "Does the river ferry crossing cost any money?",
+	"seed_question_spoken": "ନଦୀ ପାର ହେବା ପାଇଁ କୌଣସି ଅର୍ଥ ଦେବାକୁ ପଡ଼ିଥାଏ କି?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

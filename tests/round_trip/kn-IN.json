@@ -1,0 +1,26 @@
+{
+	"answer": "ಹೊಸ ಸಂದರ್ಶಕರು ಮಧ್ಯದ ಆಲದ ಚೌಕದಲ್ಲಿ ಲಾಂದ್ರದ ಕಾಪಾಡುವವರಿಂದ ಬಣ್ಣ ಬಳಿದ ಮಣ್ಣಿನ ನಕ್ಷೆಯನ್ನು ಪಡೆಯುತ್ತಾರೆ.",
+	"answer_english": "New visitors receive the painted clay map at the central banyan square from the lantern keeper.",
+	"cards": [
+		"village-welcome"
+	],
+	"detected_language": "kn-IN",
+	"errors": [],
+	"heard": "ಹೊಸ ಸಂದರ್ಶಕರು ಗ್ರಾಮ ನಕ್ಷೆಯನ್ನು ಎಲ್ಲಿ ಪಡೆಯುತ್ತಾರೆ?",
+	"language": "kn-IN",
+	"language_name": "Kannada",
+	"lid_language": "kn-IN",
+	"passed": true,
+	"question_english": "Where do new visitors get the village map?",
+	"question_wav": "tests/round_trip/kn-IN-question.wav",
+	"reply_language": "kn-IN",
+	"reply_wav": "tests/round_trip/kn-IN-reply.wav",
+	"reply_wav_bytes": 366956,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.830463303749602,
+	"script": "Knda",
+	"seed_question_en": "Where do new visitors get a village map?",
+	"seed_question_spoken": "ಹೊಸ ಸಂದರ್ಶಕರು ಗ್ರಾಮ ನಕ್ಷೆಯನ್ನು ಎಲ್ಲಿ ಪಡೆಯುತ್ತಾರೆ?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

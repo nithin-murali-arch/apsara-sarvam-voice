@@ -1,0 +1,26 @@
+{
+	"answer": "ఈవెనింగ్ ల్యాంప్ ఫెస్టివల్ నిర్మల్పూర్లో ప్రతి నెలా చివరి సాయంత్రం జరుగుతుంది. సంగీతకారులు సూర్యాస్తమయం తర్వాత తొమ్మిది వరకు గంట మోగే వరకు వడగళ్ళ చెట్టు కింద సమావేశమవుతారు.",
+	"answer_english": "The Evening Lantern Festival occurs on the last evening of every month in Nirmalpur. Musicians gather under the banyan tree after sunset until the bell tolls nine.",
+	"cards": [
+		"lantern-festival"
+	],
+	"detected_language": "te-IN",
+	"errors": [],
+	"heard": "సాయంత్రం లాంతరు ఉత్సవం ఎప్పుడు జరుగుతుంది?",
+	"language": "te-IN",
+	"language_name": "Telugu",
+	"lid_language": "te-IN",
+	"passed": true,
+	"question_english": "When is the evening lantern festival?",
+	"question_wav": "tests/round_trip/te-IN-question.wav",
+	"reply_language": "te-IN",
+	"reply_wav": "tests/round_trip/te-IN-reply.wav",
+	"reply_wav_bytes": 575108,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.882972865040055,
+	"script": "Telu",
+	"seed_question_en": "When does the Evening Lantern Festival take place?",
+	"seed_question_spoken": "సాయంత్రం లాంతరు ఉత్సవం ఎప్పుడు జరుగుతుంది?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

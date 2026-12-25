@@ -1,0 +1,26 @@
+{
+	"answer": "रिव्हरसाइड चहाचे घर दगडी पुलाच्या अगदी दक्षिणेला आहे, जिथे मीरा मसालेदार आले चहा, गूळ बिस्किटे आणि भाजलेले शेंगदाणे देते.",
+	"answer_english": "The Riverside Tea House sits just south of the stone bridge, where Mira serves spiced ginger tea, jaggery biscuits, and roasted peanuts.",
+	"cards": [
+		"tea-house"
+	],
+	"detected_language": "mr-IN",
+	"errors": [],
+	"heard": "रिव्हरसाइड चहाचे घर कुठे आहे?",
+	"language": "mr-IN",
+	"language_name": "Marathi",
+	"lid_language": "mr-IN",
+	"passed": true,
+	"question_english": "Where is the Riverside Tea House?",
+	"question_wav": "tests/round_trip/mr-IN-question.wav",
+	"reply_language": "mr-IN",
+	"reply_wav": "tests/round_trip/mr-IN-reply.wav",
+	"reply_wav_bytes": 490436,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.834468778856138,
+	"script": "Deva",
+	"seed_question_en": "Where is the Riverside Tea House located?",
+	"seed_question_spoken": "रिव्हरसाइड चहाचे घर कुठे आहे?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

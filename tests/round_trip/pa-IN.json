@@ -1,0 +1,26 @@
+{
+	"answer": "ਸੰਗੀਤਕਾਰ ਹਰ ਮਹੀਨੇ ਦੀ ਆਖਰੀ ਸ਼ਾਮ ਨੂੰ ਬਨ ਦੇ ਰੁੱਖ ਦੇ ਹੇਠਾਂ ਸੂਰਜ ਡੁੱਬਣ ਤੋਂ ਬਾਅਦ ਘੰਟੀ ਵੱਜਣ ਤੱਕ ਇਕੱਠੇ ਹੁੰਦੇ ਹਨ।",
+	"answer_english": "Musicians gather under the banyan tree after sunset until the bell tolls nine on the last evening of every month.",
+	"cards": [
+		"lantern-festival"
+	],
+	"detected_language": "pa-IN",
+	"errors": [],
+	"heard": "ਸੰਗੀਤਕਾਰ ਬੰਦੇ ਰੁੱਖ ਦੇ ਹੇਠਾਂ ਕਦੋਂ ਵਜਾਉਂਦੇ ਹਨ?",
+	"language": "pa-IN",
+	"language_name": "Punjabi",
+	"lid_language": "pa-IN",
+	"passed": true,
+	"question_english": "When do musicians play under a tree?",
+	"question_wav": "tests/round_trip/pa-IN-question.wav",
+	"reply_language": "pa-IN",
+	"reply_wav": "tests/round_trip/pa-IN-reply.wav",
+	"reply_wav_bytes": 395180,
+	"retrieval": "embeddings",
+	"retrieval_score": 0.736765057607539,
+	"script": "Guru",
+	"seed_question_en": "When do musicians play under the banyan tree?",
+	"seed_question_spoken": "ਸੰਗੀਤਕਾਰ ਬਨ ਦੇ ਰੁੱਖ ਦੇ ਹੇਠਾਂ ਕਦੋਂ ਵਜਾਉਂਦੇ ਹਨ?",
+	"tts_model": "bulbul:v4-pro",
+	"voice": "aparna_en_companion"
+}

@@ -1,10 +1,12 @@
 # Apsara Voice
 
-Ask Apsara a question aloud in English, Hindi or Tamil. She shows what she heard in English and
-answers in her own voice.
+Ask Apsara a question aloud in English or any of 10 Indian languages. She shows what she heard in
+its original script alongside an English line, looks up matching local notes, answers in character,
+and replies aloud in the language you spoke.
 
 Built with [Sarvam AI](https://www.sarvam.ai) and [Godot](https://godotengine.org) for the Sarvam
 Year-End Hackathon.
+
 
 ## Download
 
@@ -31,17 +33,54 @@ You can switch between three voices at any time.
 ## How it works
 
 ```text
-microphone -> Saaras v4 (speech to English text) -> Sarvam-105B conversations (her answer) -> Bulbul v4 Pro (her voice)
+microphone
+  -> Saaras v4 (transcribe + detect language)
+  -> Language ID (confirm language + script)
+  -> Mayura v1 (translate question to English)
+  -> EmbeddingGemma 2 (retrieve matching notes)
+  -> Sarvam-105B conversations (grounded answer from those notes)
+  -> Mayura v1 (translate reply to the speaker's language)
+  -> Bulbul v4 Pro (speak the reply in that language)
 ```
 
-| Step | Sarvam model | Script |
-|---|---|---|
-| Hears English, Hindi or Tamil, and returns English | `saaras:v4`, `translate` mode | `scripts/sarvam_stt.gd` |
-| Writes a short answer in character | `sarvam-105b-conversations` | `scripts/sarvam_chat.gd` |
-| Speaks the answer | `bulbul:v4-pro` | `scripts/sarvam_tts.gd` |
+For English questions, the two Mayura translation steps are skipped.
+
+### Sarvam products used
+
+| Step | Sarvam product & endpoint | Script | What it does |
+|---|---|---|---|
+| Speech recognition | `saaras:v4` (`POST /speech-to-text`, `mode: "transcribe"`) | `scripts/sarvam_stt.gd` | Transcribes your question in its original script and detects the spoken language |
+| Language & script ID | Language Identification (`POST /text-lid`) | `scripts/sarvam_lid.gd` | Identifies the transcript's language and script (`Deva`, `Taml`, `Telu`, etc.) and backs up speech language detection |
+| Translation | `mayura:v1` (`POST /translate`, `mode: "formal"`) | `scripts/sarvam_translate.gd` | Translates non-English questions into English for display and retrieval, and translates Apsara's answer back into the speaker's language (`speaker_gender: "Female"`); falls back to `sarvam-translate:v1` for languages outside Mayura's 11 |
+| Semantic retrieval | `embeddinggemma-2` (`POST /v2/embeddings`) | `scripts/sarvam_embeddings.gd` | Embeds local reference notes and each question to find the closest matches |
+| Grounded reply | `sarvam-105b-conversations` (`POST /v2/chat/completions`) | `scripts/sarvam_chat.gd` | Writes a short spoken answer in character using only the matched notes, or says she doesn't know when none match |
+| Speech synthesis | `bulbul:v4-pro` (`POST /text-to-speech`, fallback `bulbul:v4-flash`) | `scripts/sarvam_tts.gd` | Speaks Apsara's reply in the detected language |
 
 Bulbul v4 Pro is in limited access. If your key can't use it, Apsara switches to `bulbul:v4-flash`
 and tells you on screen.
+
+## Tested languages
+
+Every language below passed a headless end-to-end round trip (`tests/round_trip.gd`): a question
+about the bundled sample village (`data/cards/sample.json`) was translated and synthesized with
+Bulbul, then fed through the app's own `Demo.ask()` pipeline (Saaras -> Language ID -> Mayura ->
+EmbeddingGemma -> Sarvam-105B -> Mayura -> Bulbul).
+
+| Language | Code | Script | Question tested | Transcript & metadata | Output audio |
+|---|---|---|---|---|---|
+| English | `en-IN` | `Latn` | Where do new visitors start in Nirmalpur? | [en-IN.json](tests/round_trip/en-IN.json) | [en-IN-reply.wav](tests/round_trip/en-IN-reply.wav) |
+| Hindi | `hi-IN` | `Deva` | How do I cross the river by ferry? | [hi-IN.json](tests/round_trip/hi-IN.json) | [hi-IN-reply.wav](tests/round_trip/hi-IN-reply.wav) |
+| Bengali | `bn-IN` | `Beng` | What does Mira serve at the Riverside Tea House? | [bn-IN.json](tests/round_trip/bn-IN.json) | [bn-IN-reply.wav](tests/round_trip/bn-IN-reply.wav) |
+| Tamil | `ta-IN` | `Taml` | Where can I find red clay for pottery in Nirmalpur? | [ta-IN.json](tests/round_trip/ta-IN.json) | [ta-IN-reply.wav](tests/round_trip/ta-IN-reply.wav) |
+| Telugu | `te-IN` | `Telu` | When does the Evening Lantern Festival take place? | [te-IN.json](tests/round_trip/te-IN.json) | [te-IN-reply.wav](tests/round_trip/te-IN-reply.wav) |
+| Kannada | `kn-IN` | `Knda` | Where do new visitors get a village map? | [kn-IN.json](tests/round_trip/kn-IN.json) | [kn-IN-reply.wav](tests/round_trip/kn-IN-reply.wav) |
+| Malayalam | `ml-IN` | `Mlym` | How often does the rope ferry cross the river? | [ml-IN.json](tests/round_trip/ml-IN.json) | [ml-IN-reply.wav](tests/round_trip/ml-IN-reply.wav) |
+| Marathi | `mr-IN` | `Deva` | Where is the Riverside Tea House located? | [mr-IN.json](tests/round_trip/mr-IN.json) | [mr-IN-reply.wav](tests/round_trip/mr-IN-reply.wav) |
+| Gujarati | `gu-IN` | `Gujr` | What does the village potter make with red clay? | [gu-IN.json](tests/round_trip/gu-IN.json) | [gu-IN-reply.wav](tests/round_trip/gu-IN-reply.wav) |
+| Punjabi | `pa-IN` | `Guru` | When do musicians play under the banyan tree? | [pa-IN.json](tests/round_trip/pa-IN.json) | [pa-IN-reply.wav](tests/round_trip/pa-IN-reply.wav) |
+| Odia | `od-IN` | `Orya` | Does the river ferry crossing cost any money? | [od-IN.json](tests/round_trip/od-IN.json) | [od-IN-reply.wav](tests/round_trip/od-IN-reply.wav) |
+
+Combined summary: [tests/round_trip/summary.json](tests/round_trip/summary.json).
 
 ## Your key and your voice
 
@@ -54,14 +93,22 @@ and tells you on screen.
 
 Open the folder in Godot 4.7 and press Play. You can set `SARVAM_API_KEY` to skip the key screen.
 
-To check the key screen, the voice fallback and the saved key against the real service:
+
+To run the service and grounding checks headlessly:
 
 ```sh
 godot --headless --path . --import
 SARVAM_TEST_KEY=<your key> godot --headless --path . --script tests/check.gd
 ```
 
-To ask recorded questions instead of using a microphone, give the app 16-bit WAV files:
+To re-run the 11-language round-trip suite:
+
+```sh
+SARVAM_API_KEY=<your key> godot --headless --path . --script tests/round_trip.gd
+```
+
+To ask recorded questions instead of using a microphone (each question clip plays before Apsara
+answers), give the app 16-bit WAV files:
 
 ```sh
 "Apsara Voice.app/Contents/MacOS/Apsara Voice" -- --ask=/path/to/question.wav
